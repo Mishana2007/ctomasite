@@ -1,0 +1,1237 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;600;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+
+<title>Клинический Случай</title>
+<style>
+  :root{
+    --bg:#FAF5E7;
+    --brand:#F6EECF;
+    --brand-strong:#F1E2AE;
+    --text:#1E1E1E;
+    --muted:#656565;
+    --line:#ECE8DA;
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+    --shadow-strong:0 14px 44px rgba(0,0,0,.18);
+    --container:1200px;
+    --radius:18px;
+    --radius-lg:24px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    padding-top:72px; /* чтобы контент не перекрывался фиксированным хедером */
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    z-index:100;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+  .logo img{width:32px;height:32px}
+  .menu{display:flex;gap:12px;align-items:center;flex-wrap:nowrap}
+  .menu a{font-size:13px;opacity:.9;padding:8px 12px;border-radius:12px;transition:.25s background,.25s opacity,.25s box-shadow}
+  .menu a:hover{opacity:1;background:var(--brand);box-shadow:var(--shadow)}
+  .btn-sign{background:var(--brand-strong);padding:10px 18px;border-radius:14px;border:1.6px solid #e6ddba;transition:.25s box-shadow,.25s transform,.25s background;font-weight:700;box-shadow:var(--shadow-strong)}
+  .btn-sign:hover{box-shadow:var(--shadow-strong);transform:translateY(-2px);background:#e8d89a}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0}
+  .burger span{width:26px;height:3px;background:#222;border-radius:2px;transition:.25s}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;overflow:hidden;background:
+      linear-gradient(0deg, rgba(250,245,231,.55), rgba(250,245,231,.55)),
+      url('bg-hero.jpg') center/cover no-repeat}
+  .hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;padding:76px 20px}
+  .hero h1{font-size:44px;line-height:1.13;margin:10px 0 18px;font-weight:900}
+  .hero p{font-size:18px;line-height:1.6;color:var(--muted);max-width:680px;margin-bottom:28px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+  .btn{padding:15px 24px;border-radius:16px;font-weight:700;border:2px solid #000;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.1);transition:.2s transform,.2s box-shadow,.2s background,.2s border-color}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.18);border-color:var(--brand-strong)}
+  .btn.primary{background:var(--brand-strong);border-color:var(--brand-strong)}
+  .btn.secondary{background:#fff}
+  .stats{display:flex;gap:44px;flex-wrap:wrap}
+  .stat{font-weight:900;font-size:26px}
+  .stat span{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-top:6px}
+  .doctor-card{width:100%;max-width:560px;margin-inline:auto;background:#fff;border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+  .doctor-card img{width:100%;border-radius:16px;object-fit:cover;aspect-ratio:3/4}
+
+  /* ===== MOBILE MENU ===== */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.3s opacity;z-index:90;backdrop-filter:saturate(120%) blur(2px)}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .mnav{
+    --menuScale:1;
+    position:fixed;left:0;right:0;top:0;height:100vh;
+    background:var(--bg);border-bottom-left-radius:22px;border-bottom-right-radius:22px;
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+    transform:translateY(-105%);transition:.35s transform ease;
+    z-index:95;display:flex;flex-direction:column;overflow:hidden;
+  }
+  .mnav.show{transform:translateY(0)}
+  .mnav-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .mnav-title{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px}
+  .mnav-title img{width:32px;height:32px}
+  .close{width:36px;height:36px;border:1px solid #ddd;border-radius:12px;display:grid;place-items:center;cursor:pointer;background:#fff}
+  .close:before{content:"✕";font-size:18px;line-height:1}
+  .mnav-body{flex:1;overflow:hidden;padding:14px 18px}
+  .mnav-list{display:flex;flex-direction:column;gap:10px}
+  .mnav-item{display:block;width:100%;padding:14px;border:1px solid #EAEAEA;border-radius:14px;background:var(--brand);box-shadow:0 4px 10px rgba(0,0,0,.04);font-size:18px;font-weight:700;transition:.2s transform,.2s box-shadow,.2s background}
+  .mnav-item:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,0,0,.10);background:var(--brand-strong)}
+  .mnav-cta{padding:14px 18px 18px;border-top:1px solid var(--line);background:linear-gradient(180deg, rgba(255,255,255,0), #fff 45% 100%)}
+  .cta-pill{display:block;text-align:center;font-weight:900;font-size:18px;padding:16px 22px;border-radius:999px;background:var(--brand-strong);border:1px solid #dfcf8b;box-shadow:var(--shadow-strong);transition:.25s transform,.25s box-shadow}
+  .cta-pill:hover{transform:translateY(-2px);box-shadow:var(--shadow-strong)}
+
+  /* ===== DOCTOR SECTION ===== */
+  .doctor{background: var(--bg);padding: 72px 0}
+  .doctor-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:48px;align-items:start}
+  .doc-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+  .doc-card img{width:100%;height:auto;border-radius:16px;object-fit:cover;aspect-ratio:3/4}
+  .doctor-right{border-left:1px solid var(--line);padding-left:36px}
+  .doctor-title{margin:6px 0 8px;font-size:40px;font-weight:900;line-height:1.15}
+  .doctor-sub{font-size:20px;font-weight:800;color:#2a2a2a;margin-bottom:18px}
+  .doctor-meta{color:var(--muted);font-size:16px;line-height:1.6}
+  .doctor-meta p{margin:0 0 8px}
+  .doctor-what{margin:26px 0 10px;font-size:20px;font-weight:800}
+  .doctor-text{color:#2a2a2a;line-height:1.75;margin-bottom:18px}
+  .doctor-badges{list-style:none;margin:0;padding:0}
+  .doctor-badges li{display:inline-flex;align-items:center;gap:10px;font-weight:700;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.06)}
+  .ico-star{display:inline-flex}
+
+  /* ===== EDUCATION & CERTS ===== */
+  .edu{
+    padding:64px 0;
+    background:linear-gradient(180deg,#faf9f3 0%,#ffffff 100%);
+    background-image:radial-gradient(circle at 20% 20%,rgba(240,230,200,.35) 0 20%,transparent 30%),
+                     radial-gradient(circle at 80% 40%,rgba(250,235,210,.4) 0 18%,transparent 28%);
+    background-repeat:no-repeat;
+  }
+  .edu .section-head{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+  .edu .ico-wrap{width:44px;height:44px;border-radius:50%;background:var(--brand);display:grid;place-items:center;border:1px solid #e6ddba;box-shadow:var(--shadow)}
+  .edu h2{font-size:28px;margin:0;font-weight:900}
+
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:18px 0 52px}
+  .edu-card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden
+  }
+  .edu-card:before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:linear-gradient(90deg,#f3e7be, #fff0)}
+  .edu-title{font-size:20px;font-weight:900;margin:0 0 10px}
+  .edu-sub{color:#2a2a2a;margin:0 0 6px}
+  .edu-small{color:var(--muted);font-size:14px;margin:0}
+  .edu-year{position:absolute;right:16px;top:14px;background:var(--brand);border:1px solid #e6ddba;border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.07)}
+
+  .cert-head{margin-top:10px}
+  .cert-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+  .cert-card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.25s transform,.25s box-shadow
+  }
+  .cert-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.15)}
+  .cert-card:before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:linear-gradient(90deg,#f3e7be, #fff0)}
+  .cert-title{font-size:18px;font-weight:900;margin:0 0 8px}
+  .cert-sub{color:#2a2a2a;margin:0 0 6px}
+  .cert-desc{color:var(--muted);font-size:14px;margin:0}
+  .cert-year{position:absolute;right:16px;top:14px;background:var(--brand);border:1px solid #e6ddba;border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.07)}
+
+  /* ===== SERVICES ===== */
+  .services{
+    background:#F3EEDD;
+    padding:56px 0 72px;
+  }
+  .services-container{max-width:1200px;margin:0 auto;padding:0 20px}
+  .services-head{text-align:center;margin-bottom:28px;background:#F3EEDD} /* Match section background */
+  .services-head h2{font-size:34px;font-weight:900;margin:0 0 12px;padding:0} /* Remove padding */
+  .services-lead{max-width:820px;margin:0 auto;padding:0;color:#6a6a6a;font-size:18px;line-height:1.6;background:#F3EEDD} /* Match section background, remove padding */
+
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    margin-top:28px;
+  }
+
+  .services-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:28px;
+    padding:26px 28px 30px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .services-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-strong);
+  }
+  .services-card.is-cream{
+    background:var(--brand);
+    border-color:#E4D8A8;
+  }
+  .services-ico{
+    width:56px;height:56px;margin:2px auto 16px;
+    display:grid;place-items:center;
+    font-size:28px;background:#fff;border:1px solid #EFE7C5;border-radius:50%;
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+  }
+  .services-card.is-cream .services-ico{background:#FFF8D9}
+
+  .services-card h3{font-size:20px;font-weight:800;line-height:1.35;margin:0 0 12px}
+  .services-card p{color:#636363;line-height:1.7;margin:0}
+
+  /* Анимации для карточек */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .services-grid.animated .services-card {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .services-grid.animated .services-card:nth-child(1) { animation-delay: 0.1s; }
+  .services-grid.animated .services-card:nth-child(2) { animation-delay: 0.2s; }
+  .services-grid.animated .services-card:nth-child(3) { animation-delay: 0.3s; }
+  .services-grid.animated .services-card:nth-child(4) { animation-delay: 0.4s; }
+  .services-grid.animated .services-card:nth-child(5) { animation-delay: 0.5s; }
+  .services-grid.animated .services-card:nth-child(6) { animation-delay: 0.6s; }
+
+  /* ===== REHAB SUPER DESIGN ===== */
+  .rehab {
+    background: #f9f6ef; /* Solid background color */
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .rehab-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .rehab-head {
+    text-align: center;
+    margin-bottom: 60px;
+    background: #f9f6ef; /* Match section background */
+  }
+  .rehab-head h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 40px;
+    font-weight: 900;
+    margin: 0 0 14px;
+    padding: 0; /* Remove padding */
+    color: #111;
+    background: #f9f6ef; /* Match section background */
+  }
+  .rehab-head p {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0; /* Remove padding */
+    font-size: 18px;
+    color: #333;
+    line-height: 1.7;
+    font-family: "Inter", sans-serif;
+    background: #f9f6ef; /* Match section background */
+  }
+
+  /* steps timeline */
+  .rehab-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    position: relative;
+  }
+  .rehab-steps:before {
+    content:"";
+    position:absolute;
+    top:0;left:32px;
+    width:4px;height:100%;
+    background:linear-gradient(to bottom, #f1e2ae, #f6eecf);
+    border-radius:4px;
+  }
+  .rehab-step {
+    display:flex;
+    align-items:flex-start;
+    background:#fff;
+    border-radius:20px;
+    padding:26px 28px;
+    border:1px solid #eae5d5;
+    box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    position: relative;
+    transform: rotateX(20deg) scale(0.95);
+    opacity: 0;
+    transition: all 0.9s cubic-bezier(.25,.8,.25,1);
+  }
+  .rehab-step.in {
+    opacity: 1;
+    transform: rotateX(0) scale(1);
+  }
+  .rehab-step:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,.15), 0 0 20px rgba(240,210,100,.35);
+  }
+
+  /* number */
+  .step-num {
+    flex-shrink:0;
+    width:64px;height:64px;
+    border-radius:50%;
+    background: linear-gradient(135deg,#f6eecf,#f1e2ae);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    font-size:22px;
+    margin-right:20px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.12), inset 0 2px 6px rgba(255,255,255,.6);
+    animation: pulseGlow 3s infinite;
+  }
+  .step-body h3 {
+    margin:0 0 8px;
+    font-size:22px;
+    font-weight:800;
+  }
+  .step-body p {
+    margin:0;
+    font-size:16px;
+    line-height:1.6;
+    color:#555;
+  }
+
+  /* animations */
+  @keyframes floatLight {
+    from { transform: translate(0,0);}
+    to { transform: translate(40px,60px);}
+  }
+  @keyframes pulseGlow {
+    0%,100% { box-shadow: 0 6px 16px rgba(0,0,0,.12), 0 0 10px rgba(245,220,120,0.5);}
+    50% { box-shadow: 0 8px 24px rgba(0,0,0,.16), 0 0 18px rgba(245,220,120,0.9);}
+  }
+
+  /* адаптив */
+  @media (max-width:1100px){
+    .hero-in{grid-template-columns:1fr 1fr}
+    .hero h1{font-size:40px}
+    .edu-grid{grid-template-columns:1fr}
+    .cert-grid{grid-template-columns:1fr 1fr}
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:900px){
+    .menu,.btn-sign{display:none}
+    .burger{display:flex}
+    .hero-in{grid-template-columns:1fr;gap:28px}
+    .doctor-card{max-width:520px}
+    .doctor-grid{grid-template-columns:1fr;gap:28px}
+    .doctor-right{border-left:0;padding-left:0}
+  }
+  @media (max-width:700px){
+    .rehab-steps:before{left:50%;transform:translateX(-50%);}
+    .rehab-step{flex-direction:column;align-items:center;text-align:center;padding:22px 18px}
+    .step-num{margin:0 0 12px}
+  }
+  @media (max-width:680px){
+    .hero-in{padding:56px 16px}
+    .hero h1{font-size:36px}
+    .hero p{font-size:17px}
+    .stat{font-size:24px}
+    .doctor{padding:56px 0}
+    .doc-card{padding:14px;border-radius:20px}
+    .doc-card img{border-radius:14px}
+    .doctor-title{font-size:30px}
+    .doctor-sub{font-size:18px}
+    .cert-grid{grid-template-columns:1fr}
+    .services{padding:44px 0 60px}
+    .services-head h2{font-size:28px}
+    .services-lead{font-size:16px}
+    .services-grid{grid-template-columns:1fr;gap:18px}
+    .services-card{padding:22px 18px 24px;border-radius:18px}
+    .services-ico{width:52px;height:52px;font-size:26px}
+  }
+
+  /* ===== PORTFOLIO styles (isolated) ===== */
+:root{
+  --pf-bg:#ffffff;
+  --pf-muted:#6b6b6b;
+  --pf-line:#ece8da;
+  --pf-cream:#F6EECF;
+  --pf-cream-strong:#F1E2AE;
+  --pf-shadow:0 12px 30px rgba(0,0,0,.08);
+  --pf-shadow-hover:0 18px 44px rgba(0,0,0,.14);
+}
+
+.portfolio{
+  background: #fff;
+  padding: 64px 20px 90px;
+}
+.portfolio-container{
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.portfolio-head{
+  text-align:center;
+  margin-bottom: 28px;
+}
+.portfolio-head h2{
+  margin:0 0 12px;
+  font-weight: 900;
+  font-size: 34px;
+  color:#1e1e1e;
+}
+.portfolio-head p{
+  margin:0 auto;
+  max-width: 760px;
+  color: var(--pf-muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* grid */
+.portfolio-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 26px;
+}
+
+/* card */
+.pf-card{
+  position:relative;
+  background: var(--pf-bg);
+  border: 1px solid var(--pf-line);
+  border-radius: 22px;
+  box-shadow: var(--pf-shadow);
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.pf-card:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--pf-shadow-hover);
+}
+/* make entire card clickable */
+.pf-link{
+  position:absolute; inset:0;
+}
+/* Удалил бейджи "ДО/ПОСЛЕ" */
+.pf-badge, .pf-badge--after{display:none}
+/* media row */
+.pf-media{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 0;                /* убрал паддинги, чтобы фото были крупнее */
+}
+
+.pf-shot{
+  margin:0;
+  border-radius: 14px;
+  overflow: hidden;
+  background:#f6f6f6;
+  border:1px solid #f0ead7;
+}
+.pf-shot img{
+  width:100%; height:100%;
+  object-fit: cover;
+  aspect-ratio: 4/3;          /* фотографии более крупные */
+  display:block;
+}
+.pf-badge{
+  position:absolute; top:10px; left:10px;
+  background:#fff;
+  border:1px solid #e6ddba;
+  color:#1e1e1e;
+  font-weight:800;
+  font-size:12px;
+  padding:6px 10px;
+  border-radius:999px;
+  box-shadow:0 8px 18px rgba(0,0,0,.1);
+}
+.pf-badge--after{
+  left:auto; right:10px;
+  background: var(--pf-cream);
+  border-color:#e4d8a8;
+}
+
+/* content */
+.pf-body{
+  padding: 18px 22px 22px 22px;
+}
+.pf-title{
+  margin: 4px 0 8px;
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.3;
+  color:#222;
+}
+.pf-desc{
+  margin:0 0 14px;
+  color: var(--pf-muted);
+  line-height:1.6;
+  font-size: 15px;
+}
+.pf-pill{
+  display:inline-block;
+  padding:8px 12px;
+  background: var(--pf-cream);
+  border: 1px solid #e6ddba;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12px;
+  color:#2a2a2a;
+}
+
+/* CTA */
+.portfolio-cta{
+  display:flex; justify-content:center; margin-top:36px;
+}
+.portfolio-button{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 22px;
+  border-radius:14px;
+  background: var(--pf-cream);
+  border:1px solid #e6ddba;
+  font-weight:900;
+  color:#1e1e1e;
+  box-shadow: var(--pf-shadow);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.portfolio-button:hover{
+  transform: translateY(-2px);
+  background: var(--pf-cream-strong);
+  box-shadow: var(--pf-shadow-hover);
+}
+
+/* responsive */
+@media (max-width: 1100px){
+  .portfolio-grid{ grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 680px){
+  .portfolio{ padding: 48px 16px 72px; }
+  .portfolio-head h2{ font-size:28px; }
+  .portfolio-head p{ font-size:16px; }
+  .portfolio-grid{ grid-template-columns: 1fr; gap:18px; }
+  .pf-media{ padding:16px 16px 0 16px; gap:12px; }
+  .pf-body{ padding:14px 16px 18px 16px; }
+  .pf-title{ font-size:18px; }
+}
+
+
+/* ===== PRICES (ровная лента, единый фон, новые шрифты) ===== */
+:root{
+  --pr-bg:#F3EBDD;              /* единый мягкий фон – никаких белых полос */
+  --pr-bg-2:#F7F0E5;
+  --pr-card:#fff;
+  --pr-line:#ECE8DA;
+  --pr-muted:#5f5f5f;
+  --pr-cream:#F6EECF;
+  --pr-cream-2:#F1E2AE;
+  --pr-shadow:0 14px 34px rgba(0,0,0,.08);
+  --pr-shadow-strong:0 20px 54px rgba(0,0,0,.14);
+}
+
+#prices{scroll-margin-top:90px}
+.prices{
+  font-family:"Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background: linear-gradient(180deg,var(--pr-bg) 0%, var(--pr-bg-2) 100%);
+  padding:64px 20px 90px;
+}
+.prices__container{max-width:1200px;margin:0 auto}
+.prices__head{text-align:center;margin-bottom:28px}
+.prices__head h2{
+  font-family:"Playfair Display",serif;
+  margin:0 0 10px;font-weight:800;font-size:36px;color:#111;
+}
+.prices__head p{margin:0 auto;max-width:760px;color:var(--pr-muted);font-size:18px;line-height:1.65}
+
+/* GRID */
+.prices__grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+}
+
+/* CARD */
+.price-card{
+  position:relative;
+  background:var(--pr-card);
+  border:1px solid var(--pr-line);
+  border-radius:22px;
+  box-shadow:var(--pr-shadow);
+  padding:28px;
+  overflow:hidden;              /* важно: лента обрезается внутри карточки */
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.price-card:hover{transform:translateY(-4px);box-shadow:var(--pr-shadow-strong)}
+.price-card--accent{outline:2px solid #f3e7be}
+.price-card--soft{
+  background:linear-gradient(180deg,#fff 0%, #fff7db 100%);
+  border-color:#f1e9c4;
+}
+
+/* РОВНАЯ ЛЕНТА */
+.ribbon{
+  position:absolute; top:12px; right:-34px;     /* внутри карточки, не вылезает */
+  width:200px; height:32px;
+  transform:rotate(45deg);
+  background:linear-gradient(180deg,#fff3bf,#f1e2ae);
+  border:1px solid #e6d89f;
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+  display:grid;place-items:center;
+  pointer-events:none;           /* клики не перехватывает */
+}
+.ribbon span{
+  font-weight:800; font-size:12px; color:#7c6f2a; letter-spacing:.3px;
+}
+
+/* CONTENT */
+.price-card__title{margin:0 0 12px;font-weight:800;font-size:22px;text-align:center;color:#171717}
+.price-card__cost{text-align:center;margin-bottom:12px}
+.price-card__cost span{font-size:40px;font-weight:900;letter-spacing:.2px}
+.price-card__cost b{font-size:22px;margin-left:6px}
+.price-card__lead{text-align:center;color:var(--pr-muted);line-height:1.65;margin:0 auto 16px;max-width:560px}
+
+/* LIST */
+.price-card__list{list-style:none;margin:0 0 18px;padding:0}
+.price-card__list li{position:relative;padding-left:22px;color:#2a2a2a;margin:10px 0}
+.price-card__list li::before{
+  content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;
+  background:var(--pr-cream-2);box-shadow:0 0 0 2px var(--pr-cream) inset;
+}
+
+/* CTA */
+.btn-book{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:16px 18px;
+  font-size:16px;font-weight:900;color:#1b1b1b;text-decoration:none;
+  border-radius:16px;
+  background:linear-gradient(180deg,#fff7d4,#f6eecf);
+  border:2px solid #e7db9d;
+  box-shadow:0 10px 22px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .2s, box-shadow .2s, background .2s;
+}
+.btn-book:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(180deg,#f9eebd,#f1e2ae);
+  box-shadow:0 16px 30px rgba(0,0,0,.16), 0 0 0 3px rgba(241,226,174,.35);
+}
+
+/* АДАПТИВ */
+@media (max-width:1100px){
+  .prices__grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .prices{padding:48px 16px 72px}
+  .prices__head h2{font-size:30px}
+  .prices__head p{font-size:16px}
+  .prices__grid{grid-template-columns:1fr;gap:18px}
+  .price-card{padding:22px;border-radius:18px}
+  .price-card__title{font-size:20px}
+  .price-card__cost span{font-size:34px}
+  .ribbon{right:-28px; top:10px; width:180px; height:30px}
+}
+
+</style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <img src="sticker.webp" alt="Логотип" />
+        Клинический Случай
+      </div>
+      <nav class="menu">
+        <a href="#doctor">О специалисте</a>
+        <a href="#education">Образование</a>
+        <a href="#services">Услуги</a>
+        <a href="#rehab">Реабилитация</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#prices">Цены</a>
+      </nav>
+      <a class="btn-sign" href="#contact">Записаться</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Mobile menu ===== -->
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+  <aside class="mnav" id="mnav" aria-hidden="true">
+    <div class="mnav-head">
+      <div class="mnav-title">
+        <img src="sticker.webp" alt="">
+        <span>Клинический Случай</span>
+      </div>
+      <button class="close" id="closeMenu" aria-label="Закрыть меню"></button>
+    </div>
+    <div class="mnav-body">
+      <div class="mnav-list" id="mnavList">
+        <a class="mnav-item" href="#doctor">О специалисте</a>
+        <a class="mnav-item" href="#education">Образование</a>
+        <a class="mnav-item" href="#services">Услуги</a>
+        <a class="mnav-item" href="#rehab">Реабилитация</a>
+        <a class="mnav-item" href="#portfolio">Портфолио</a>
+        <a class="mnav-item" href="#prices">Цены</a>
+      </div>
+    </div>
+    <div class="mnav-cta">
+      <a href="#contact" class="cta-pill">Записаться</a>
+    </div>
+  </aside>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-in">
+      <div>
+        <h1>Нейромышечная стоматология для<br> особых пациентов</h1>
+        <p>Специализированное лечение пациентов с неврологическими заболеваниями: после инсульта, при ДЦП, болезни Паркинсона, рассеянном склерозе</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn primary">Записаться на консультацию</a>
+          <a href="#doctor" class="btn secondary">Узнать больше</a>
+        </div>
+        <div class="stats">
+          <div class="stat">500+ <span>Пациентов</span></div>
+          <div class="stat">96% <span>Успешных случаев</span></div>
+          <div class="stat">12 <span>Лет опыта</span></div>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <img src="doctor.jpg" alt="Доктор" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DOCTOR ===== -->
+  <section id="doctor" class="doctor">
+    <div class="container doctor-grid">
+      <figure class="doc-card">
+        <img src="doctor-graduate.jpg" alt="Доктор Анна Петрова">
+      </figure>
+
+      <div class="doctor-right">
+        <h2 class="doctor-title">Доктор Анна Петрова</h2>
+        <div class="doctor-sub">Нейромышечный стоматолог-ортопед</div>
+
+        <div class="doctor-meta">
+          <p>12 лет опыта в нейромышечной стоматологии</p>
+          <p>Кандидат медицинских наук, специализация по нейромышечной ортопедии</p>
+        </div>
+
+        <h3 class="doctor-what">Что это значит?</h3>
+        <p class="doctor-text">
+          Врач-стоматолог, специализирующийся на восстановлении и коррекции функций зубочелюстной системы у пациентов
+          с заболеваниями нервной и мышечной систем. Задача — не только восстановить зубы, но и обеспечить правильную
+          работу жевательных мышц, височно-нижнечелюстного сустава и гармоничное взаимодействие прикуса.
+        </p>
+
+        <ul class="doctor-badges">
+          <li>
+            <span class="ico-star" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l2.7 5.47 6.03 .88-4.36 4.25 1.03 6-5.4-2.84L6.6 19.6l1.03-6L3.27 9.35l6.03-.88L12 3z"
+                      stroke="#111" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            Кандидат медицинских наук
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION & CERTIFICATES ===== -->
+  <section id="education" class="edu">
+    <div class="container">
+      <div class="section-head">
+        <div class="ico-wrap" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 4l9 4-9 4-9-4 9-4Z" stroke="#111" stroke-width="1.6" fill="none"/>
+            <path d="M6 10v4c0 2 6 2 6 2s6 0 6-2v-4" stroke="#111" stroke-width="1.6" fill="none"/>
+          </svg>
+        </div>
+        <h2>Высшее образование</h2>
+      </div>
+
+      <div class="edu-grid">
+        <article class="edu-card">
+          <div class="edu-year">2018</div>
+          <h3 class="edu-title">Кандидат медицинских наук</h3>
+          <p class="edu-sub">Первый МГМУ им. И.М. Сеченова</p>
+          <p class="edu-small">Специализация по нейромышечной стоматологии и ортопедии</p>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-year">2012</div>
+          <h3 class="edu-title">Врач стоматолог-ортопед</h3>
+          <p class="edu-sub">Московский государственный медико-стоматологический университет</p>
+          <p class="edu-small">Диплом с отличием по специальности стоматология ортопедическая</p>
+        </article>
+      </div>
+
+      <div class="section-head cert-head">
+        <div class="ico-wrap" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M7 3h7l5 5v13H7z" stroke="#111" stroke-width="1.6" fill="none"/>
+            <path d="M14 3v5h5" stroke="#111" stroke-width="1.6" fill="none"/>
+          </svg>
+        </div>
+        <h2>Сертификаты и повышение квалификации</h2>
+      </div>
+
+      <div class="cert-grid">
+        <article class="cert-card">
+          <div class="cert-year">2023</div>
+          <h3 class="cert-title">Сертификат по нейромышечной диагностике</h3>
+          <p class="cert-sub">Институт стоматологии и челюстно-лицевой хирургии</p>
+          <p class="cert-desc">Современные методы ЭМГ-диагностики в стоматологии</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-year">2022</div>
+          <h3 class="cert-title">Сертификат по лечению дисфункции ВНЧС</h3>
+          <p class="cert-sub">Европейский центр стоматологии</p>
+          <p class="cert-desc">Комплексный подход к лечению височно-нижнечелюстного сустава</p>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-year">2021</div>
+          <h3 class="cert-title">Повышение квалификации по реабилитации постинсультных пациентов</h3>
+          <p class="cert-sub">НИИ неврологии им. Склифосовского</p>
+          <p class="cert-desc">Стоматологическая реабилитация пациентов после инсульта</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" class="services">
+    <div class="services-container">
+      <header class="services-head">
+        <h2>Чем занимается специалист</h2>
+        <p class="services-lead">
+          Комплексный подход к лечению нейромышечных нарушений с использованием современных методик
+        </p>
+      </header>
+
+      <div class="services-grid">
+        <article class="services-card is-cream">
+          <div class="services-ico" aria-hidden="true">🔍</div>
+          <h3>Диагностика нейромышечных<br> нарушений</h3>
+          <p>Комплексное обследование с использованием ЭМГ и КТ для точной оценки состояния мышц и суставов</p>
+        </article>
+
+        <article class="services-card">
+          <div class="services-ico" aria-hidden="true">⚕️</div>
+          <h3>Коррекция прикуса</h3>
+          <p>Устранение нарушений прикуса, связанных с нейромышечными расстройствами, с учётом индивидуальных особенностей</p>
+        </article>
+
+        <article class="services-card is-cream">
+          <div class="services-ico" aria-hidden="true">🦷</div>
+          <h3>Протезирование с учётом мышечного баланса</h3>
+          <p>Изготовление коронок, мостов и протезов для оптимальной работы мышц и восстановления функций</p>
+        </article>
+
+        <article class="services-card">
+          <div class="services-ico" aria-hidden="true">🧠</div>
+          <h3>Работа с постинсультными пациентами</h3>
+          <p>Специализированное лечение и реабилитация пациентов после инсульта с восстановлением речевых функций</p>
+        </article>
+
+        <article class="services-card is-cream">
+          <div class="services-ico" aria-hidden="true">💪</div>
+          <h3>Лечение при ДЦП и рассеянном склерозе</h3>
+          <p>Адаптированные методики для пациентов с неврологическими заболеваниями и мышечными нарушениями</p>
+        </article>
+
+        <article class="services-card">
+          <div class="services-ico" aria-hidden="true">🎯</div>
+          <h3>Терапия дисфункции ВНЧС</h3>
+          <p>Комплексное лечение височно-нижнечелюстного сустава с использованием нейромышечных методик</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REHABILITATION (WOW VERSION) ===== -->
+  <section id="rehab" class="rehab">
+    <div class="rehab-container">
+      <header class="rehab-head">
+        <h2>Тотальная реабилитация в нейромышечном протоколе</h2>
+        <p>Комплексное восстановление зубочелюстной системы с опорой на нейромышечные принципы</p>
+      </header>
+
+      <div class="rehab-steps">
+        <article class="rehab-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Диагностика</h3>
+            <p>Комплексный анализ работы жевательных мышц (ЭМГ), компьютерная томография,
+              определение оптимального положения нижней челюсти с помощью специализированного оборудования</p>
+          </div>
+        </article>
+
+        <article class="rehab-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Формирование нейромышечной окклюзии</h3>
+            <p>Создание индивидуальной модели прикуса, при котором мышцы находятся в расслабленном
+              физиологическом состоянии, учитывая особенности неврологического статуса</p>
+          </div>
+        </article>
+
+        <article class="rehab-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Временное протезирование</h3>
+            <p>Пациент постепенно адаптируется к новой позиции челюсти, врач контролирует симптомы
+              и проводит необходимые корректировки конструкций</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== PORTFOLIO ===== -->
+<section id="portfolio" class="portfolio">
+  <div class="portfolio-container">
+    <header class="portfolio-head">
+      <h2>Портфолио работ</h2>
+      <p>Результаты успешного лечения наших пациентов с подтверждёнными улучшениями</p>
+    </header>
+
+    <div class="portfolio-grid">
+      <!-- Card 1 -->
+      <article class="pf-card">
+        <div class="pf-media">
+          <figure class="pf-shot">
+            <img src="before-1.jpg" alt="До лечения — кейс 1">
+          </figure>
+          <figure class="pf-shot">
+            <img src="after-1.jpg" alt="После лечения — кейс 1">
+          </figure>
+        </div>
+        <div class="pf-body">
+          <h3 class="pf-title">Коррекция прикуса после инсульта</h3>
+          <p class="pf-desc">Пациент 65 лет, восстановление жевательной функции и речи</p>
+          <span class="pf-pill">6 месяцев</span>
+        </div>
+        <a class="pf-link" href="/portfolio.html" aria-label="Открыть кейс"></a>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="pf-card">
+        <div class="pf-media">
+          <figure class="pf-shot">
+            <img src="before-2.jpg" alt="До лечения — кейс 2">
+          </figure>
+          <figure class="pf-shot">
+            <img src="after-2.jpg" alt="После лечения — кейс 2">
+          </figure>
+        </div>
+        <div class="pf-body">
+          <h3 class="pf-title">Протезирование при болезни Паркинсона</h3>
+          <p class="pf-desc">Специальные конструкции для контроля мышечных спазмов</p>
+          <span class="pf-pill">8 месяцев</span>
+        </div>
+        <a class="pf-link" href="/portfolio.html" aria-label="Открыть кейс"></a>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="pf-card">
+        <div class="pf-media">
+          <figure class="pf-shot">
+            <img src="before-3.jpg" alt="До лечения — кейс 3">
+          </figure>
+          <figure class="pf-shot">
+            <img src="after-3.jpg" alt="После лечения — кейс 3">
+          </figure>
+        </div>
+        <div class="pf-body">
+          <h3 class="pf-title">Реабилитация при ДЦП</h3>
+          <p class="pf-desc">Улучшение артикуляции и жевания у молодого пациента</p>
+          <span class="pf-pill">4 месяца</span>
+        </div>
+        <a class="pf-link" href="/portfolio.html" aria-label="Открыть кейс"></a>
+      </article>
+    </div>
+
+    <div class="portfolio-cta">
+      <a class="portfolio-button" href="/portfolio.html">
+        Показать ещё
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M8 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section id="prices" class="prices">
+  <div class="prices__container">
+    <header class="prices__head">
+      <h2>Цены на услуги</h2>
+      <p>Прозрачная стоимость лечения и диагностики без скрытых платежей</p>
+    </header>
+
+    <div class="prices__grid">
+      <!-- 1 -->
+      <article class="price-card">
+        <h3 class="price-card__title">Первичная консультация</h3>
+        <div class="price-card__cost"><span>3&nbsp;500</span><b>₽</b></div>
+        <p class="price-card__lead">Детальный осмотр, консультация специалиста и индивидуальный план лечения</p>
+        <ul class="price-card__list">
+          <li>Осмотр полости рта</li>
+          <li>Консультация специалиста</li>
+          <li>План лечения</li>
+        </ul>
+        <a class="btn-book" href="#contact">Записаться</a>
+      </article>
+
+      <!-- 2 -->
+      <article class="price-card price-card--accent">
+        <h3 class="price-card__title">Диагностика ЭМГ</h3>
+        <div class="price-card__cost"><span>8&nbsp;500</span><b>₽</b></div>
+        <p class="price-card__lead">Электромиография жевательных мышц для точной диагностики нейромышечных нарушений</p>
+        <ul class="price-card__list">
+          <li>ЭМГ жевательных мышц</li>
+          <li>Анализ результатов</li>
+          <li>Рекомендации</li>
+        </ul>
+        <a class="btn-book" href="#contact">Записаться</a>
+      </article>
+
+      <!-- 3 -->
+      <article class="price-card">
+        <h3 class="price-card__title">Компьютерная томография</h3>
+        <div class="price-card__cost"><span>5&nbsp;000</span><b>₽</b></div>
+        <p class="price-card__lead">3D снимок высокой чёткости для точной диагностики</p>
+        <ul class="price-card__list">
+          <li>3D снимок КЛКТ</li>
+          <li>Детальный анализ</li>
+          <li>Цифровая копия</li>
+        </ul>
+        <a class="btn-book" href="#contact">Записаться</a>
+      </article>
+
+      <!-- 4 — нижняя левая с лентой «Популярно» -->
+      <article class="price-card price-card--soft">
+        <div class="ribbon" aria-hidden="true"><span>Популярно</span></div>
+        <h3 class="price-card__title">Изготовление каппы</h3>
+        <div class="price-card__cost"><span>15&nbsp;000</span><b>₽</b></div>
+        <p class="price-card__lead">Индивидуальная нейромышечная каппа для коррекции прикуса и снятия напряжения</p>
+        <ul class="price-card__list">
+          <li>Индивидуальное изготовление</li>
+          <li>Коррекция и подгонка</li>
+          <li>Инструкции по использованию</li>
+        </ul>
+        <a class="btn-book" href="#contact">Записаться</a>
+      </article>
+
+      <!-- 5 -->
+      <article class="price-card">
+        <h3 class="price-card__title">Тотальная реабилитация</h3>
+        <div class="price-card__cost"><span>от&nbsp;150&nbsp;000</span><b>₽</b></div>
+        <p class="price-card__lead">Полное восстановление зубочелюстной системы с учётом нейромышечных принципов</p>
+        <ul class="price-card__list">
+          <li>Полная диагностика</li>
+          <li>Поэтапное лечение</li>
+          <li>Долгосрочное наблюдение</li>
+        </ul>
+        <a class="btn-book" href="#contact">Записаться</a>
+      </article>
+
+      <!-- 6 -->
+      <article class="price-card">
+        <h3 class="price-card__title">Коррекция ВНЧС</h3>
+        <div class="price-card__cost"><span>25&nbsp;000</span><b>₽</b></div>
+        <p class="price-card__lead">Специализированное лечение дисфункции височно-нижнечелюстного сустава</p>
+        <ul class="price-card__list">
+          <li>Диагностика ВНЧС</li>
+          <li>Лечебные процедуры</li>
+          <li>Контрольные осмотры</li>
+        </ul>
+        <a class="btn-book" href="#contact">Записаться</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+  <script>
+  /* ===== Mobile top-sheet: управляем history, чтобы "назад" закрывало меню ===== */
+  const burger   = document.getElementById('burger');
+  const mnav     = document.getElementById('mnav');
+  const overlay  = document.getElementById('overlay');
+  const closeBtn = document.getElementById('closeMenu');
+  const menuLinks = document.querySelectorAll('.mnav-item, .cta-pill');
+
+  function lockScroll(lock){
+    document.documentElement.style.overflow = lock ? 'hidden' : '';
+    document.body.style.overflow = lock ? 'hidden' : '';
+  }
+  function isMenuOpen(){
+    return mnav.classList.contains('show');
+  }
+
+  // чтобы не ловить лишний popstate после manual close
+  let ignoreNextPop = false;
+
+  function fitMenuToViewport(){
+    const totalHeight = mnav.scrollHeight;
+    const vh = window.innerHeight;
+    let scale = Math.min(1, (vh / totalHeight) * 0.98);
+    scale = Math.max(scale, 0.72);
+    mnav.style.setProperty('--menuScale', scale);
+  }
+
+  function openMenu(){
+    if (isMenuOpen()) return;
+    mnav.classList.add('show');
+    overlay.classList.add('show');
+    mnav.setAttribute('aria-hidden','false');
+    overlay.setAttribute('aria-hidden','false');
+    burger.setAttribute('aria-expanded','true');
+    fitMenuToViewport();
+    window.addEventListener('resize', fitMenuToViewport);
+    lockScroll(true);
+
+    // добавляем "виртуальную" историю, чтобы кнопка/жест "назад" сначала закрывал меню
+    history.pushState({ menu: true }, '');
+  }
+
+  // manual=true если закрываем по клику (бургер/крест/оверлей/пункт меню)
+  function closeMenu(manual = false){
+    if (!isMenuOpen()) return;
+    mnav.classList.remove('show');
+    overlay.classList.remove('show');
+    mnav.setAttribute('aria-hidden','true');
+    overlay.setAttribute('aria-hidden','true');
+    burger.setAttribute('aria-expanded','false');
+    window.removeEventListener('resize', fitMenuToViewport);
+    lockScroll(false);
+
+    // если мы сами закрыли меню, уберём добавленную запись истории
+    if (manual && history.state && history.state.menu){
+      ignoreNextPop = true;           // чтобы не сработал popstate повторно
+      history.back();                 // удалим наш "виртуальный" state
+    }
+  }
+
+  // Тоггл по бургеру
+  burger.addEventListener('click', () => {
+    isMenuOpen() ? closeMenu(true) : openMenu();
+  });
+
+  // Закрытия
+  closeBtn.addEventListener('click', () => closeMenu(true));
+  overlay.addEventListener('click', () => closeMenu(true));
+  menuLinks.forEach(a => a.addEventListener('click', () => closeMenu(true)));
+
+  // Нажатие ESC
+  window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMenu(true); });
+
+  // Обработка "назад" (жест/кнопка браузера)
+  window.addEventListener('popstate', () => {
+    if (ignoreNextPop){ ignoreNextPop = false; return; }
+    if (isMenuOpen()){ closeMenu(false); }
+  });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Services animation
+      const servicesGrid = document.querySelector('.services-grid');
+      if (servicesGrid) {
+        const servicesObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              servicesGrid.classList.add('animated');
+              servicesObserver.unobserve(servicesGrid);
+            }
+          });
+        }, { threshold: 0.1 });
+        servicesObserver.observe(servicesGrid);
+      }
+
+      // Rehab steps animation
+      const steps = document.querySelectorAll(".rehab-step");
+      if (steps.length > 0) {
+        const rehabObserver = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              rehabObserver.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        steps.forEach(step => rehabObserver.observe(step));
+      }
+
+      // Portfolio cards animation
+      const pfCards = document.querySelectorAll('.pf-card');
+      if (pfCards.length > 0) {
+        const pfObserver = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.style.opacity = '1';
+              e.target.style.transform = 'none';
+              e.target.style.transition = 'transform .35s ease, box-shadow .35s ease, opacity .6s ease';
+              pfObserver.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        pfCards.forEach(card => {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(10px)';
+          pfObserver.observe(card);
+        });
+      }
+
+      // Prices cards animation
+      const priceCards = document.querySelectorAll('.price-card');
+      if (priceCards.length > 0) {
+        const priceObserver = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.style.opacity = '1';
+              e.target.style.transform = 'none';
+              e.target.style.transition = 'transform .35s ease, box-shadow .35s ease, opacity .6s ease';
+              priceObserver.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        priceCards.forEach(card => {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(10px)';
+          priceObserver.observe(card);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+```
