@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Портфолио работ по нейромышечной стоматологии. Реальные кейсы лечения пациентов после инсульта, с ДЦП, болезнью Паркинсона." />
+<title>Портфолио | Нейромышечная стоматология | Доктор Анна Петрова</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --brand: #F5F0E6;
+    --brand-strong: #E8DFCB;
+    --brand-dark: #D4C4A8;
+    --text: #1A1A1A;
+    --text-secondary: #2D2D2D;
+    --muted: #666666;
+    --muted-light: #999999;
+    --line: #E8E2D6;
+    --shadow: 0 8px 24px rgba(0,0,0,0.06);
+    --shadow-strong: 0 16px 40px rgba(0,0,0,0.12);
+    --shadow-hover: 0 20px 48px rgba(0,0,0,0.15);
+    --container: 1200px;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+
+  * { 
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    padding-top: 80px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.3s var(--ease-out);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+    z-index: 1000;
+    transition: all 0.3s var(--ease-out);
+  }
+
+  .site-header.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    gap: 24px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 20px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .logo img {
+    width: 36px;
+    height: 36px;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .logo:hover img {
+    transform: scale(1.1);
+  }
+
+  .menu {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .menu a {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    transition: all 0.3s var(--ease-out);
+    position: relative;
+  }
+
+  .menu a:hover {
+    background: var(--brand);
+    transform: translateY(-1px);
+  }
+
+  .menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--text);
+    transition: all 0.3s var(--ease-out);
+    transform: translateX(-50%);
+  }
+
+  .menu a:hover::after {
+    width: 20px;
+  }
+
+  .btn-sign {
+    background: var(--brand-strong);
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--brand-dark);
+    font-weight: 700;
+    transition: all 0.3s var(--ease-out);
+    box-shadow: var(--shadow);
+  }
+
+  .btn-sign:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-strong);
+    background: var(--brand-dark);
+  }
+
+  /* Кнопка "На главную" */
+  .back-to-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--brand);
+    border: 1.5px solid var(--brand-dark);
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: all 0.3s var(--ease-out);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .back-to-home:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-strong);
+    background: var(--brand-strong);
+  }
+
+  .back-to-home::before {
+    content: "←";
+    font-size: 18px;
+  }
+
+  /* Hero портфолио */
+  .portfolio-hero {
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, rgba(250,248,245,0.9) 0%, rgba(245,240,230,0.8) 100%);
+    text-align: center;
+    position: relative;
+  }
+
+  .portfolio-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 80%;
+    height: 200%;
+    background: radial-gradient(circle, var(--brand) 0%, transparent 70%);
+    opacity: 0.6;
+    z-index: 0;
+  }
+
+  .portfolio-hero .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .portfolio-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--text) 0%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .portfolio-hero p {
+    font-size: 1.25rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  /* Фильтры */
+  .portfolio-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 3rem 0;
+  }
+
+  .filter-btn {
+    padding: 12px 24px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+    box-shadow: var(--shadow);
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: var(--brand-strong);
+    border-color: var(--brand-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-strong);
+  }
+
+  /* Сетка портфолио */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+    padding: 2rem 0;
+  }
+
+  .portfolio-item {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s var(--ease-out);
+    border: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .portfolio-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .portfolio-item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-strong);
+  }
+
+  .portfolio-images {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    height: 280px;
+  }
+
+  .portfolio-image {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .portfolio-item:hover .portfolio-image img {
+    transform: scale(1.05);
+  }
+
+  .image-label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(255,255,255,0.95);
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+  }
+
+  .portfolio-tags {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .portfolio-tag {
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+  }
+
+  .portfolio-content {
+    padding: 24px;
+  }
+
+  .portfolio-content h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+  }
+
+  .portfolio-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .portfolio-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .portfolio-meta span {
+    padding: 6px 12px;
+    background: var(--brand);
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* CTA секция */
+  .portfolio-cta {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--bg) 0%, #fff 100%);
+    text-align: center;
+    position: relative;
+  }
+
+  .portfolio-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line), transparent);
+  }
+
+  .portfolio-cta h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .portfolio-cta p {
+    font-size: 1.125rem;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  .btn-large {
+    padding: 18px 36px;
+    font-size: 1.125rem;
+    background: var(--brand-strong);
+    border: 1.5px solid var(--brand-dark);
+    border-radius: var(--radius);
+    font-weight: 700;
+    box-shadow: var(--shadow-strong);
+    transition: all 0.3s var(--ease-out);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-large:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    background: var(--brand-dark);
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    position: relative;
+    padding: 80px 0 32px;
+    color: #EEEADF;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  }
+
+  .footer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--brand-strong), var(--brand-dark));
+  }
+
+  .footer a {
+    color: #EEEADF;
+    opacity: 0.9;
+    transition: all 0.3s var(--ease-out);
+  }
+
+  .footer a:hover {
+    opacity: 1;
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .f-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr 0.9fr 0.9fr;
+    gap: 48px;
+  }
+
+  .f-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .f-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 20px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .f-logo img {
+    width: 36px;
+    height: 36px;
+    filter: brightness(0) invert(1);
+  }
+
+  .f-desc {
+    color: #CFC9B8;
+    line-height: 1.7;
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .f-col h4 {
+    margin: 0 0 20px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--brand-strong);
+    opacity: 0.95;
+  }
+
+  .f-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .f-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .f-ico {
+    width: 20px;
+    height: 20px;
+    display: inline-grid;
+    place-items: center;
+    color: var(--brand-strong);
+    opacity: 0.9;
+    flex-shrink: 0;
+  }
+
+  .f-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .f-social a {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.05);
+    box-shadow: var(--shadow);
+    transition: all 0.3s var(--ease-out);
+  }
+
+  .f-social a:hover {
+    background: rgba(246,238,207,0.15);
+    border-color: var(--brand-dark);
+    transform: translateY(-2px);
+  }
+
+  .f-bottom {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #CFC9B8;
+    font-size: 14px;
+  }
+
+  .f-legal {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .f-legal a {
+    color: #DDD7C9;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Адаптивность */
+  @media (max-width: 1200px) {
+    .f-grid { grid-template-columns: 1.2fr 1fr; gap: 40px; }
+    .portfolio-grid { grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); }
+  }
+
+  @media (max-width: 900px) {
+    .menu, .btn-sign { display: none; }
+    .portfolio-hero h1 { font-size: 2.5rem; }
+    .portfolio-hero p { font-size: 1.125rem; }
+    .portfolio-filters { justify-content: flex-start; overflow-x: auto; padding-bottom: 1rem; }
+    .filter-btn { white-space: nowrap; }
+  }
+
+  @media (max-width: 768px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-images { height: 250px; }
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    body { padding-top: 72px; }
+    .nav { height: 72px; }
+    .portfolio-hero { padding: 100px 0 60px; }
+    .portfolio-hero h1 { font-size: 2rem; }
+    .portfolio-cta h2 { font-size: 2rem; }
+    .f-grid { grid-template-columns: 1fr; gap: 32px; }
+    .f-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+
+  @media (max-width: 480px) {
+    .portfolio-images { grid-template-columns: 1fr; height: 400px; }
+    .portfolio-image { height: 200px; }
+  }
+
+  /* Анимации */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-in {
+    animation: fadeInUp 0.6s var(--ease-out) forwards;
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <img src="tooth.png" alt="Логотип Клинический Случай" />
+        Клинический Случай
+      </a>
+      <nav class="menu">
+        <a href="index.html#doctor">О специалисте</a>
+        <a href="index.html#education">Образование</a>
+        <a href="index.html#services">Услуги</a>
+        <a href="index.html#rehab">Реабилитация</a>
+        <a href="portfolio.html" class="active">Портфолио</a>
+        <a href="index.html#prices">Цены</a>
+        <a href="index.html#faq">Вопросы</a>
+      </nav>
+      <a class="btn-sign" href="index.html#contact">Записаться</a>
+    </div>
+  </header>
+
+  <section class="portfolio-hero">
+    <div class="container">
+      <a href="index.html" class="back-to-home animate-in">На главную</a>
+      <h1 class="animate-in">Наши работы</h1>
+      <p class="animate-in">Реальные кейсы лечения пациентов с неврологическими заболеваниями. Каждый случай — индивидуальный подход и комплексное решение.</p>
+      <div class="portfolio-filters">
+        <button class="filter-btn active" data-filter="all">Все работы</button>
+        <button class="filter-btn" data-filter="insult">После инсульта</button>
+        <button class="filter-btn" data-filter="parkinson">Болезнь Паркинсона</button>
+        <button class="filter-btn" data-filter="dcp">ДЦП</button>
+        <button class="filter-btn" data-filter="vnc">Дисфункция ВНЧС</button>
+        <button class="filter-btn" data-filter="prosthetics">Протезирование</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="portfolio-grid" id="portfolioGrid">
+      <!-- Кейс 1 -->
+      <article class="portfolio-item" data-category="insult prosthetics">
+        <div class="portfolio-images">
+          <div class="portfolio-image">
+            <img src="cases/insult-before.jpg" alt="Состояние до лечения - пациент после инсульта" loading="lazy">
+            <div class="image-label">До лечения</div>
+          </div>
+          <div class="portfolio-image">
+            <img src="cases/insult-after.jpg" alt="Результат после лечения - восстановление прикуса" loading="lazy">
+            <div class="image-label">После лечения</div>
+          </div>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">После инсульта</span>
+            <span class="portfolio-tag">Протезирование</span>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Коррекция прикуса после инсульта</h3>
+          <p>Пациент 65 лет, восстановление жевательной функции и речи после перенесенного инсульта. Комплексный подход с использованием ЭМГ-диагностики.</p>
+          <div class="portfolio-meta">
+            <span>6 месяцев</span>
+            <span>ЭМГ-контроль</span>
+            <span>Улучшение речи</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Кейс 2 -->
+      <article class="portfolio-item" data-category="parkinson prosthetics">
+        <div class="portfolio-images">
+          <div class="portfolio-image">
+            <img src="cases/parkinson-before.jpg" alt="Состояние до лечения - болезнь Паркинсона" loading="lazy">
+            <div class="image-label">До лечения</div>
+          </div>
+          <div class="portfolio-image">
+            <img src="cases/parkinson-after.jpg" alt="Результат после лечения - стабильные протезы" loading="lazy">
+            <div class="image-label">После лечения</div>
+          </div>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">Болезнь Паркинсона</span>
+            <span class="portfolio-tag">Индивидуальные конструкции</span>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Протезирование при болезни Паркинсона</h3>
+          <p>Создание специальных протезов для пациента с тремором. Учтены особенности мышечного контроля и координации движений.</p>
+          <div class="portfolio-meta">
+            <span>8 месяцев</span>
+            <span>Стабильность</span>
+            <span>Комфорт</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Кейс 3 -->
+      <article class="portfolio-item" data-category="dcp">
+        <div class="portfolio-images">
+          <div class="portfolio-image">
+            <img src="cases/dcp-before.jpg" alt="Состояние до лечения - пациент с ДЦП" loading="lazy">
+            <div class="image-label">До лечения</div>
+          </div>
+          <div class="portfolio-image">
+            <img src="cases/dcp-after.jpg" alt="Результат после лечения - улучшение жевания" loading="lazy">
+            <div class="image-label">После лечения</div>
+          </div>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">ДЦП</span>
+            <span class="portfolio-tag">Реабилитация</span>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Реабилитация при ДЦП</h3>
+          <p>Молодой пациент с детским церебральным параличом. Восстановление жевательной функции и улучшение артикуляции.</p>
+          <div class="portfolio-meta">
+            <span>4 месяца</span>
+            <span>Терапия</span>
+            <span>Улучшение жевания</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Кейс 4 -->
+      <article class="portfolio-item" data-category="vnc">
+        <div class="portfolio-images">
+          <div class="portfolio-image">
+            <img src="cases/vnc-before.jpg" alt="Состояние до лечения - дисфункция ВНЧС" loading="lazy">
+            <div class="image-label">До лечения</div>
+          </div>
+          <div class="portfolio-image">
+            <img src="cases/vnc-after.jpg" alt="Результат после лечения - восстановление функции" loading="lazy">
+            <div class="image-label">После лечения</div>
+          </div>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">ВНЧС</span>
+            <span class="portfolio-tag">Нейромышечная терапия</span>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Лечение дисфункции ВНЧС</h3>
+          <p>Пациент с хронической болью в височно-нижнечелюстном суставе. Комплексное лечение с использованием окклюзионных шин.</p>
+          <div class="portfolio-meta">
+            <span>3 месяца</span>
+            <span>Снятие боли</span>
+            <span>Восстановление</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Кейс 5 -->
+      <article class="portfolio-item" data-category="prosthetics">
+        <div class="portfolio-images">
+          <div class="portfolio-image">
+            <img src="cases/full-before.jpg" alt="Состояние до лечения - требуется протезирование" loading="lazy">
+            <div class="image-label">До лечения</div>
+          </div>
+          <div class="portfolio-image">
+            <img src="cases/full-after.jpg" alt="Результат после лечения - тотальное протезирование" loading="lazy">
+            <div class="image-label">После лечения</div>
+          </div>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">Полное протезирование</span>
+            <span class="portfolio-tag">Нейромышечный подход</span>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Тотальное протезирование</h3>
+          <p>Комплексное восстановление зубных рядов с учётом мышечного баланса и оптимальной окклюзии.</p>
+          <div class="portfolio-meta">
+            <span>12 месяцев</span>
+            <span>ЭМГ-анализ</span>
+            <span>Идеальная окклюзия</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Кейс 6 -->
+      <article class="portfolio-item" data-category="insult">
+        <div class="portfolio-images">
+          <div class="portfolio-image">
+            <img src="cases/speech-before.jpg" alt="Состояние до лечения - нарушение речи" loading="lazy">
+            <div class="image-label">До лечения</div>
+          </div>
+          <div class="portfolio-image">
+            <img src="cases/speech-after.jpg" alt="Результат после лечения - восстановление речи" loading="lazy">
+            <div class="image-label">После лечения</div>
+          </div>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">После инсульта</span>
+            <span class="portfolio-tag">Речевая реабилитация</span>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Восстановление речи после инсульта</h3>
+          <p>Специализированная работа по восстановлению артикуляционной функции у пациента с речевыми нарушениями.</p>
+          <div class="portfolio-meta">
+            <span>5 месяцев</span>
+            <span>Логопедия</span>
+            <span>Улучшение дикции</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <section class="portfolio-cta">
+    <div class="container">
+      <h2 class="animate-in">Готовы начать лечение?</h2>
+      <p class="animate-in">Запишитесь на консультацию и получите индивидуальный план лечения с учётом особенностей вашего случая.</p>
+      <a href="index.html#contact" class="btn-large animate-in">
+        Записаться на консультацию
+        <span>→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="f-grid">
+        <section class="f-brand">
+          <div class="f-logo">
+            <img src="tooth.png" alt="Логотип Клинический Случай">
+            <span>Клинический Случай</span>
+          </div>
+          <p class="f-desc">
+            Современная стоматологическая клиника, специализирующаяся на нейромышечной ортопедии:
+            диагностика ЭМГ, коррекция прикуса, протезирование и терапия ВНЧС.
+          </p>
+          <div class="f-social" aria-label="Соцсети">
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M21 5L3 12l6 2 8-7-6 9 1 3 3-2 4-12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 21a8.5 8.5 0 1 1 0-17 8.5 8.5 0 0 1 0 17Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 9.5c.2 2.5 2.5 4.3 4.5 5 .5.2 1-.2 1.2-.7l.3-.8a.8.8 0 0 0-.4-1l-1-.4a.8.8 0 0 0-1 .3l-.3.5a4.7 4.7 0 0 1-2-2l.6-.3a.8.8 0 0 0 .4-1l-.3-1a.8.8 0 0 0-1-.4l-.8.3c-.5.2-.9.7-.8 1.2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="10" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M11 10v4l4-2-4-2Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <nav class="f-col" aria-label="Услуги">
+          <h4>Услуги</h4>
+          <ul class="f-list">
+            <li><a href="index.html#services">Диагностика ЭМГ</a></li>
+            <li><a href="index.html#services">Коррекция прикуса</a></li>
+            <li><a href="index.html#services">Протезирование</a></li>
+            <li><a href="index.html#services">Лечение ВНЧС</a></li>
+          </ul>
+        </nav>
+
+        <nav class="f-col" aria-label="Информация">
+          <h4>Информация</h4>
+          <ul class="f-list">
+            <li><a href="index.html#doctor">О специалисте</a></li>
+            <li><a href="index.html#education">Образование</a></li>
+            <li><a href="portfolio.html">Портфолио</a></li>
+            <li><a href="index.html#prices">Цены</a></li>
+          </ul>
+        </nav>
+
+        <section class="f-col" aria-label="Контакты">
+          <h4>Контакты</h4>
+          <ul class="f-list">
+            <li>
+              <span class="f-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M6 2h12a2 2 0 0 1 2 2v16l-4-3H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6"/><path d="M8 7h8M8 11h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+            </li>
+            <li>
+              <span class="f-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3z" stroke="currentColor" stroke-width="1.6"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <a href="mailto:info@clinical-case.ru">info@clinical-case.ru</a>
+            </li>
+            <li>
+              <span class="f-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span>Москва, ул. Медицинская, д. 15</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="f-bottom">
+        <div>© <span id="f-year">2024</span> Клинический Случай. Все права защищены.</div>
+        <div class="f-legal">
+          <a href="/policy.html">Политика конфиденциальности</a>
+          <a href="/terms.html">Пользовательское соглашение</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Фильтрация работ в портфолио
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    // Показываем все элементы при загрузке
+    portfolioItems.forEach(item => {
+      item.classList.add('visible');
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        // Убираем активный класс у всех кнопок
+        filterBtns.forEach(b => b.classList.remove('active'));
+        // Добавляем активный класс текущей кнопке
+        this.classList.add('active');
+
+        const filterValue = this.getAttribute('data-filter');
+
+        portfolioItems.forEach(item => {
+          if (filterValue === 'all' || item.getAttribute('data-category').includes(filterValue)) {
+            item.style.display = 'block';
+            setTimeout(() => {
+              item.classList.add('visible');
+            }, 50);
+          } else {
+            item.classList.remove('visible');
+            setTimeout(() => {
+              item.style.display = 'none';
+            }, 300);
+          }
+        });
+      });
+    });
+
+    // Анимация появления элементов при скролле
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    portfolioItems.forEach(item => {
+      item.style.transition = 'opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out)';
+      observer.observe(item);
+    });
+
+    // Обновляем год в футере
+    document.getElementById('f-year').textContent = new Date().getFullYear();
+
+    // Плавный скролл для якорных ссылок
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const headerHeight = document.querySelector('.site-header').offsetHeight;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Улучшенный хедер при скролле
+    function updateHeaderOnScroll() {
+      const header = document.querySelector('.site-header');
+      if (window.pageYOffset > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }
+    
+    window.addEventListener('scroll', updateHeaderOnScroll);
+    updateHeaderOnScroll(); // Инициализация
+  });
+  </script>
+</body>
+</html>
